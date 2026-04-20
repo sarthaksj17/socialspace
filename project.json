@@ -1,0 +1,22 @@
+{
+  "overview": "A social media platform where users sign in, scroll a feed of posts, share text and image content, and discover other people to follow.",
+  "features": [
+    "User sign-in with Internet Identity",
+    "Scrollable feed with text and image posts",
+    "Create posts with text and image upload",
+    "Like posts",
+    "Discover and follow other users",
+    "User profiles with post history"
+  ],
+  "category": "social",
+  "tags": [
+    "social-media",
+    "feed",
+    "posts",
+    "images",
+    "discovery",
+    "profiles",
+    "follow"
+  ],
+  "last_updated": "2026-04-20T17:15:52.701Z"
+}

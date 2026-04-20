@@ -1,0 +1,76 @@
+type _ImmutableObjectStorageRefillResult = 
+ record {
+   success: opt bool;
+   topped_up_amount: opt nat;
+ };
+type _ImmutableObjectStorageRefillInformation = record {
+                                                  proposed_top_up_amount:
+                                                   opt nat;};
+type _ImmutableObjectStorageCreateCertificateResult = 
+ record {
+   blob_hash: text;
+   method: text;
+ };
+type UserSocialStats = 
+ record {
+   followerCount: nat;
+   followingCount: nat;
+   isFollowing: bool;
+   userId: UserId;
+ };
+type UserRole = 
+ variant {
+   admin;
+   guest;
+   user;
+ };
+type UserProfile = 
+ record {
+   avatar: opt ExternalBlob;
+   bio: text;
+   displayName: text;
+   id: UserId;
+ };
+type UserId = principal;
+type Timestamp = int;
+type PostId = nat;
+type Post = 
+ record {
+   author: UserId;
+   content: text;
+   createdAt: Timestamp;
+   id: PostId;
+   image: opt ExternalBlob;
+   likeCount: nat;
+   likedBy: vec UserId;
+ };
+type ExternalBlob = blob;
+service : {
+  _immutableObjectStorageBlobsAreLive: (hashes: vec blob) -> (vec bool) query;
+  _immutableObjectStorageBlobsToDelete: () -> (vec blob) query;
+  _immutableObjectStorageConfirmBlobDeletion: (blobs: vec blob) -> ();
+  _immutableObjectStorageCreateCertificate: (blobHash: text) ->
+   (_ImmutableObjectStorageCreateCertificateResult);
+  _immutableObjectStorageRefillCashier: (refillInformation:
+   opt _ImmutableObjectStorageRefillInformation) ->
+   (_ImmutableObjectStorageRefillResult);
+  _immutableObjectStorageUpdateGatewayPrincipals: () -> ();
+  _initializeAccessControl: () -> ();
+  assignCallerUserRole: (user: principal, role: UserRole) -> ();
+  createPost: (content: text, image: opt ExternalBlob) -> (Post);
+  followUser: (target: UserId) -> ();
+  getCallerUserProfile: () -> (opt UserProfile) query;
+  getCallerUserRole: () -> (UserRole) query;
+  getFeed: () -> (vec Post) query;
+  getPost: (postId: PostId) -> (opt Post) query;
+  getPostsByUser: (userId: UserId) -> (vec Post) query;
+  getSocialStats: (userId: UserId) -> (UserSocialStats) query;
+  getUserProfile: (userId: UserId) -> (opt UserProfile) query;
+  isCallerAdmin: () -> (bool) query;
+  likePost: (postId: PostId) -> ();
+  listUsers: () -> (vec UserProfile) query;
+  saveCallerUserProfile: (displayName: text, bio: text, avatar:
+   opt ExternalBlob) -> ();
+  unfollowUser: (target: UserId) -> ();
+  unlikePost: (postId: PostId) -> ();
+}
